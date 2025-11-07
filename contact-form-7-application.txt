@@ -1,0 +1,51 @@
+[text* practice-name placeholder "Practice Name"]
+
+[text* primary-surgeons placeholder "Primary Surgeon(s)"]
+
+[text* practice-specialty placeholder "Practice Specialty"]
+
+[text* practice-address placeholder "Practice Address"]
+
+[text* city-state-zip placeholder "City / State / Zip"]
+
+[tel* practice-phone placeholder "Phone"]
+
+[email* practice-email placeholder "Email"]
+
+[url website placeholder "Website (if any)"]
+
+<h3>Contact Information</h3>
+
+[text* contact-name placeholder "Primary Contact Name"]
+
+<label>Role/Title:</label>
+[radio role-title use_label_element default:1 "Surgeon" "Office Manager" "Biller" "Other"]
+[text other-role placeholder "Please specify if Other"]
+
+[tel* contact-phone placeholder "Direct Phone"]
+
+[email* contact-email placeholder "Email"]
+
+<h3>Billing & Claims</h3>
+
+<label>Do you currently bill out-of-network insurance claims?</label>
+[radio out-of-network-billing use_label_element default:1 "Yes" "No"]
+
+<label>Average number of surgical claims per month:</label>
+[radio monthly-claims use_label_element default:1 "1–10" "11–25" "26–50" "50+"]
+
+[text monthly-collections placeholder "Current monthly insurance collections (approximate): $"]
+
+<label>Top 3 insurance carriers you bill:</label>
+[text insurance-carrier-1 placeholder "Insurance Carrier 1"]
+[text insurance-carrier-2 placeholder "Insurance Carrier 2"]
+[text insurance-carrier-3 placeholder "Insurance Carrier 3"]
+
+<label>Who currently handles your billing?</label>
+[radio billing-handler use_label_element default:1 "In-house billing team" "Third-party billing company"]
+
+[text billing-company placeholder "Name of billing company (if applicable)"]
+
+<div class="form-submit-section">
+[submit "Submit Application"]
+</div>

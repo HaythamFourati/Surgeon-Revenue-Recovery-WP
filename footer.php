@@ -29,8 +29,6 @@
               <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Out-of-Network Claim Recovery</a></li>
               <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Underpayment Appeals</a></li>
               <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Surprise Billing & Arbitration</a></li>
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">ERISA Claim Support</a></li>
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Data & Analytics</a></li>
             </ul>
           </div>
 
