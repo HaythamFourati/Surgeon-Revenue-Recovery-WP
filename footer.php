@@ -26,9 +26,9 @@
           <div>
             <h4 class="text-lg font-semibold mb-6">Our Services</h4>
             <ul class="space-y-3">
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Out-of-Network Claim Recovery</a></li>
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Underpayment Appeals</a></li>
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Surprise Billing & Arbitration</a></li>
+              <li><a href="<?php echo home_url('/#services'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Out-of-Network Claim Recovery</a></li>
+              <li><a href="<?php echo home_url('/#services'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Underpayment Appeals</a></li>
+              <li><a href="<?php echo home_url('/#services'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Surprise Billing & Arbitration</a></li>
             </ul>
           </div>
 
@@ -36,11 +36,11 @@
           <div>
             <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
             <ul class="space-y-3">
-              <li><a href="#about" class="text-gray-300 hover:text-white transition-colors smooth-scroll">About Us</a></li>
-              <li><a href="#process" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Our Process</a></li>
-              <li><a href="#services" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Services</a></li>
-              <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Contact</a></li>
-              <li><a href="#home" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Back to Top</a></li>
+              <li><a href="<?php echo home_url('/#about'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">About Us</a></li>
+              <li><a href="<?php echo home_url('/#process'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Our Process</a></li>
+              <li><a href="<?php echo home_url('/#services'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Services</a></li>
+              <li><a href="<?php echo home_url('/#contact'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Contact</a></li>
+              <li><a href="<?php echo home_url('/#home'); ?>" class="text-gray-300 hover:text-white transition-colors smooth-scroll">Back to Top</a></li>
             </ul>
           </div>
 
@@ -105,14 +105,22 @@
       document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.smooth-scroll').forEach(anchor => {
           anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-              target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-              });
+            const href = this.getAttribute('href');
+            const url = new URL(href, window.location.origin);
+            const hash = url.hash;
+            
+            // Only handle smooth scrolling if we're on the same page (homepage)
+            if (url.pathname === window.location.pathname && hash) {
+              e.preventDefault();
+              const target = document.querySelector(hash);
+              if (target) {
+                target.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+              }
             }
+            // If we're on a different page, let the browser handle the navigation normally
           });
         });
       });

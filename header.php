@@ -27,11 +27,12 @@
 
           <!-- Desktop Navigation -->
           <nav class="hidden lg:flex items-center space-x-8">
-            <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Home</a>
-            <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Services</a>
-            <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">About</a>
-            <a href="#process" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Process</a>
-            <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Contact</a>
+            <a href="<?php echo home_url('/application'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Application</a>
+            <a href="<?php echo home_url('/#services'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Services</a>
+            <a href="<?php echo home_url('/#about'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">About</a>
+            <a href="<?php echo home_url('/#process'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Process</a>
+            <a href="<?php echo home_url('/blog'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Blog</a>
+            <a href="<?php echo home_url('/#contact'); ?>" class="text-gray-700 hover:text-blue-600 font-medium transition-colors smooth-scroll">Contact</a>
           </nav>
 
           <!-- CTA Button & Mobile Menu -->
@@ -52,11 +53,12 @@
         <!-- Mobile Navigation -->
         <div id="mobile-menu" class="lg:hidden hidden border-t border-gray-200 py-4">
           <div class="flex flex-col space-y-4">
-            <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Home</a>
-            <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Services</a>
-            <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">About</a>
-            <a href="#process" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Process</a>
-            <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Contact</a>
+            <a href="<?php echo home_url('/application'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors">Application</a>
+            <a href="<?php echo home_url('/#services'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Services</a>
+            <a href="<?php echo home_url('/#about'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">About</a>
+            <a href="<?php echo home_url('/#process'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Process</a>
+            <a href="<?php echo home_url('/blog'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors">Blog</a>
+            <a href="<?php echo home_url('/#contact'); ?>" class="text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors smooth-scroll">Contact</a>
             <a href="tel:<?php echo COMPANY_PHONE_LINK; ?>" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg text-center transition-colors">
               Free Consultation
             </a>
@@ -80,18 +82,26 @@
         // Smooth scrolling for anchor links
         document.querySelectorAll('.smooth-scroll').forEach(anchor => {
           anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-              target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-              });
-              // Close mobile menu if open
-              if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.add('hidden');
+            const href = this.getAttribute('href');
+            const url = new URL(href, window.location.origin);
+            const hash = url.hash;
+            
+            // Only handle smooth scrolling if we're on the same page (homepage)
+            if (url.pathname === window.location.pathname && hash) {
+              e.preventDefault();
+              const target = document.querySelector(hash);
+              if (target) {
+                target.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+                // Close mobile menu if open
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                  mobileMenu.classList.add('hidden');
+                }
               }
             }
+            // If we're on a different page, let the browser handle the navigation normally
           });
         });
       });
